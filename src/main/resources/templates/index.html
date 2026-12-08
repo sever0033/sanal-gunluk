@@ -2,10 +2,18 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sanal Günlük</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1 th:text="${baslik}">Geçici başlık</h1>
-    <p th:text="${karsilama}">Geçici metin</p>
+    <div th:replace="~{fragments/duzen :: menu}"></div>
+
+    <main>
+        <h1 th:text="${baslik}">Geçici başlık</h1>
+        <p th:text="${karsilama}">Geçici metin</p>
+    </main>
+
+    <div th:replace="~{fragments/duzen :: alt}"></div>
 </body>
 </html>

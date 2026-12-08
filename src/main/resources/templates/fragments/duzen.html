@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <header th:fragment="menu" class="ust-bar">
+        <a class="logo" th:href="@{/}">Sanal Günlük</a>
+        <nav>
+            <a th:href="@{/}">Ana Sayfa</a>
+            <a th:href="@{/hakkinda}">Hakkında</a>
+        </nav>
+    </header>
+
+    <footer th:fragment="alt" class="alt-bilgi">
+        <p>Sanal Günlük · Java ve Spring Boot ile yapıldı</p>
+    </footer>
+</body>
+</html>

@@ -1,11 +1,19 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Hakkında</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>Hakkında</h1>
-    <p>Bu proje, Java ve Spring Boot ile yazılan bir sanal günlük sitesidir.</p>
+    <div th:replace="~{fragments/duzen :: menu}"></div>
+
+    <main>
+        <h1>Hakkında</h1>
+        <p>Bu proje, Java ve Spring Boot ile yazılan bir sanal günlük sitesidir.</p>
+    </main>
+
+    <div th:replace="~{fragments/duzen :: alt}"></div>
 </body>
 </html>
