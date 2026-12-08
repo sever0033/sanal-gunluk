@@ -13,4 +13,8 @@ public class HomeController {
         model.addAttribute("karsilama", "Bugün neler yaptın?");
         return "index";
     }
+ @GetMapping("/hakkinda")
+public String hakkinda() {
+    return "hakkinda";
+}   
 }
