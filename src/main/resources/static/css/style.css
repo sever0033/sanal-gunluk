@@ -78,6 +78,41 @@ h1 {
 
 
 
+.karsilama {
+    font-size: 1.15rem;
+    margin-bottom: 40px;
+}
+
+h2 {
+    color: var(--yazi);
+    border-bottom: 2px solid var(--kenarlik);
+    padding-bottom: 8px;
+}
+
+.kart {
+    background: var(--kart);
+    border: 1px solid var(--kenarlik);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(74, 55, 40, 0.08);
+}
+
+.kart-tarih {
+    font-size: 0.85rem;
+    color: var(--vurgu);
+    letter-spacing: 0.5px;
+}
+
+.kart h3 {
+    margin: 6px 0 8px;
+}
+
+.kart p {
+    margin: 0;
+}
+
+
 
 
 

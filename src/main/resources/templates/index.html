@@ -11,7 +11,15 @@
 
     <main>
         <h1 th:text="${baslik}">Geçici başlık</h1>
-        <p th:text="${karsilama}">Geçici metin</p>
+        <p class="karsilama" th:text="${karsilama}">Geçici metin</p>
+
+        <h2>Son günlükler</h2>
+
+        <article class="kart" th:each="g : ${gunlukler}">
+            <span class="kart-tarih" th:text="${g.tarih}">Tarih</span>
+            <h3 th:text="${g.baslik}">Başlık</h3>
+            <p th:text="${g.metin}">Metin</p>
+        </article>
     </main>
 
     <div th:replace="~{fragments/duzen :: alt}"></div>
