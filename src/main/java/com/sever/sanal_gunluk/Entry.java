@@ -2,6 +2,7 @@ package com.sever.sanal_gunluk;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Entry extends BaseEntity {
@@ -12,6 +13,9 @@ public class Entry extends BaseEntity {
     private String metin;
 
     private boolean herkeseAcik;
+
+    @ManyToOne
+    private User yazar;
 
     protected Entry() {
     }
@@ -32,5 +36,13 @@ public class Entry extends BaseEntity {
 
     public boolean isHerkeseAcik() {
         return herkeseAcik;
+    }
+
+    public User getYazar() {
+        return yazar;
+    }
+
+    public void setYazar(User yazar) {
+        this.yazar = yazar;
     }
 }
