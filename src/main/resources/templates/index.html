@@ -16,7 +16,7 @@
         <h2>Son günlükler</h2>
 
         <article class="kart" th:each="g : ${gunlukler}">
-            <span class="kart-tarih" th:text="${g.tarih}">Tarih</span>
+            <span class="kart-tarih" th:text="${#temporals.format(g.olusturmaTarihi, 'dd.MM.yyyy')}">Tarih</span>
             <h3 th:text="${g.baslik}">Başlık</h3>
             <p th:text="${g.metin}">Metin</p>
         </article>
