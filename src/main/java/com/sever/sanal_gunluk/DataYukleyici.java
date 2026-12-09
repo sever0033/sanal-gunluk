@@ -7,20 +7,41 @@ import org.springframework.stereotype.Component;
 public class DataYukleyici implements CommandLineRunner {
 
     private final EntryRepository entryRepository;
+    private final UserRepository userRepository;
+    private final CommentRepository commentRepository;
 
-    public DataYukleyici(EntryRepository entryRepository) {
+    public DataYukleyici(EntryRepository entryRepository,
+                         UserRepository userRepository,
+                         CommentRepository commentRepository) {
         this.entryRepository = entryRepository;
+        this.userRepository = userRepository;
+        this.commentRepository = commentRepository;
     }
 
     @Override
     public void run(String... args) {
-        if (entryRepository.count() == 0) {
-            entryRepository.save(new Entry("Kod yazmaya başladım",
-                    "Bugün ilk web sayfamı gördüm, çok heyecanlıydım.", true));
-            entryRepository.save(new Entry("Zor bir gün",
-                    "Kurulum biraz uğraştırdı ama sonunda her şey çalıştı.", true));
-            entryRepository.save(new Entry("Sakin bir akşam",
-                    "Çay içip bir şeyler okudum, kafam dinlendi.", true));
+        if (userRepository.count() == 0) {
+            User ayse = userRepository.save(new User("ayse", "1234"));
+            User mehmet = userRepository.save(new User("mehmet", "1234"));
+
+            Entry e1 = new Entry("Kod yazmaya başladım",
+                    "Bugün ilk web sayfamı gördüm, çok heyecanlıydım.", true);
+            e1.setYazar(ayse);
+            entryRepository.save(e1);
+
+            Entry e2 = new Entry("Zor bir gün",
+                    "Kurulum biraz uğraştırdı ama sonunda her şey çalıştı.", true);
+            e2.setYazar(ayse);
+            entryRepository.save(e2);
+
+            Entry e3 = new Entry("Sakin bir akşam",
+                    "Çay içip bir şeyler okudum, kafam dinlendi.", true);
+            e3.setYazar(mehmet);
+            entryRepository.save(e3);
+
+            commentRepository.save(new Comment("Çok güzel yazmışsın!", e1, mehmet));
+            commentRepository.save(new Comment("Devamını bekliyorum.", e1, mehmet));
+            commentRepository.save(new Comment("Geçmiş olsun, sonunda oldu.", e2, mehmet));
         }
     }
 }
