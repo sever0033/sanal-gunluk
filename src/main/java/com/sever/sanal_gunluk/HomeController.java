@@ -17,7 +17,7 @@ public class HomeController {
     public String anaSayfa(Model model) {
         model.addAttribute("baslik", "Sanal Günlüğüm");
         model.addAttribute("karsilama", "Bugün neler yaptın?");
-        model.addAttribute("gunlukler", entryRepository.findAll());
+        model.addAttribute("gunlukler", entryRepository.findAllByOrderByOlusturmaTarihiDesc());
         return "index";
     }
 

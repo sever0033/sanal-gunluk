@@ -2,6 +2,7 @@ package com.sever.sanal_gunluk;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -29,6 +30,12 @@ public class GunlukController {
         Entry entry = new Entry(baslik, metin, herkeseAcik);
         entry.setYazar(userRepository.findByKullaniciAdi("ayse").orElseThrow());
         entryRepository.save(entry);
+        return "redirect:/";
+    }
+
+    @PostMapping("/sil/{id}")
+    public String sil(@PathVariable Long id) {
+        entryRepository.deleteById(id);
         return "redirect:/";
     }
 }

@@ -19,6 +19,10 @@
             <span class="kart-tarih" th:text="${#temporals.format(g.olusturmaTarihi, 'dd.MM.yyyy')}">Tarih</span>
             <h3 th:text="${g.baslik}">Başlık</h3>
             <p th:text="${g.metin}">Metin</p>
+
+            <form class="sil-form" method="post" th:action="@{/sil/{id}(id=${g.id})}">
+                <button type="submit">Sil</button>
+            </form>
         </article>
     </main>
 

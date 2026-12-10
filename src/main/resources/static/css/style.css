@@ -1151,7 +1151,24 @@ h2 {
 
 
 
+.sil-form {
+    margin-top: 12px;
+}
 
+.sil-form button {
+    background: none;
+    border: 1px solid var(--kenarlik);
+    border-radius: 6px;
+    padding: 4px 12px;
+    color: var(--yazi);
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.sil-form button:hover {
+    border-color: var(--vurgu);
+    color: var(--vurgu);
+}
 
 
 
