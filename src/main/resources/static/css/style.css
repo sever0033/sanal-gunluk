@@ -938,7 +938,47 @@ h2 {
 
 
 
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
 
+.form label {
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.form input[type="text"],
+.form textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--kenarlik);
+    border-radius: 8px;
+    background: var(--kart);
+    color: var(--yazi);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.form .onay {
+    font-weight: normal;
+}
+
+.form button {
+    margin-top: 20px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--vurgu);
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.form button:hover {
+    opacity: 0.9;
+}
 
 
 
