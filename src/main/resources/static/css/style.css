@@ -1175,7 +1175,30 @@ h2 {
 
 
 
+.kart-islemler {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
 
+.kart-islemler .sil-form {
+    margin-top: 0;
+}
+
+.duzenle-link {
+    border: 1px solid var(--kenarlik);
+    border-radius: 6px;
+    padding: 4px 12px;
+    color: var(--yazi);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.duzenle-link:hover {
+    border-color: var(--vurgu);
+    color: var(--vurgu);
+}
 
 
 

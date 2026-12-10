@@ -20,9 +20,12 @@
             <h3 th:text="${g.baslik}">Başlık</h3>
             <p th:text="${g.metin}">Metin</p>
 
-            <form class="sil-form" method="post" th:action="@{/sil/{id}(id=${g.id})}">
-                <button type="submit">Sil</button>
-            </form>
+            <div class="kart-islemler">
+                <a class="duzenle-link" th:href="@{/duzenle/{id}(id=${g.id})}">Düzenle</a>
+                <form class="sil-form" method="post" th:action="@{/sil/{id}(id=${g.id})}">
+                    <button type="submit">Sil</button>
+                </form>
+            </div>
         </article>
     </main>
 

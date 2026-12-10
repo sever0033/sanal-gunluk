@@ -30,12 +30,24 @@ public class Entry extends BaseEntity {
         return baslik;
     }
 
+    public void setBaslik(String baslik) {
+        this.baslik = baslik;
+    }
+
     public String getMetin() {
         return metin;
     }
 
+    public void setMetin(String metin) {
+        this.metin = metin;
+    }
+
     public boolean isHerkeseAcik() {
         return herkeseAcik;
+    }
+
+    public void setHerkeseAcik(boolean herkeseAcik) {
+        this.herkeseAcik = herkeseAcik;
     }
 
     public User getYazar() {

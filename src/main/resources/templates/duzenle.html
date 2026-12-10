@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Günlüğü Düzenle</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/duzen :: menu}"></div>
+
+    <main>
+        <h1>Günlüğü düzenle</h1>
+
+        <form class="form" method="post" th:action="@{/duzenle/{id}(id=${gunluk.id})}">
+            <label for="baslik">Başlık</label>
+            <input type="text" id="baslik" name="baslik" th:value="${gunluk.baslik}" required>
+
+            <label for="metin">Bugün neler oldu?</label>
+            <textarea id="metin" name="metin" rows="8" th:text="${gunluk.metin}" required></textarea>
+
+            <label class="onay">
+                <input type="checkbox" name="herkeseAcik" th:checked="${gunluk.herkeseAcik}">
+                Herkes görebilsin
+            </label>
+
+            <button type="submit">Güncelle</button>
+        </form>
+    </main>
+
+    <div th:replace="~{fragments/duzen :: alt}"></div>
+</body>
+</html>
