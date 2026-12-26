@@ -1206,4 +1206,71 @@ h2 {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+.form input[type="password"] {
+    padding: 10px 12px;
+    border: 1px solid var(--kenarlik);
+    border-radius: 8px;
+    background: var(--kart);
+    color: var(--yazi);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.hata {
+    background: #fbeae4;
+    border: 1px solid var(--vurgu);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #8a3b1c;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                                                                                                                  

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kayıt Ol</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/duzen :: menu}"></div>
+
+    <main>
+        <h1>Kayıt ol</h1>
+
+        <p class="hata" th:if="${hata}" th:text="${hata}">Hata</p>
+
+        <form class="form" method="post" th:action="@{/kayit}">
+            <label for="kullaniciAdi">Kullanıcı adı</label>
+            <input type="text" id="kullaniciAdi" name="kullaniciAdi" required>
+
+            <label for="sifre">Şifre</label>
+            <input type="password" id="sifre" name="sifre" required>
+
+            <button type="submit">Kayıt ol</button>
+        </form>
+    </main>
+
+    <div th:replace="~{fragments/duzen :: alt}"></div>
+</body>
+</html>
