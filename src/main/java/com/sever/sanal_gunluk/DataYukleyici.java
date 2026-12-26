@@ -1,6 +1,7 @@
 package com.sever.sanal_gunluk;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -9,20 +10,25 @@ public class DataYukleyici implements CommandLineRunner {
     private final EntryRepository entryRepository;
     private final UserRepository userRepository;
     private final CommentRepository commentRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public DataYukleyici(EntryRepository entryRepository,
                          UserRepository userRepository,
-                         CommentRepository commentRepository) {
+                         CommentRepository commentRepository,
+                         PasswordEncoder passwordEncoder) {
         this.entryRepository = entryRepository;
         this.userRepository = userRepository;
         this.commentRepository = commentRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
     public void run(String... args) {
         if (userRepository.count() == 0) {
-            User ayse = userRepository.save(new User("ayse", "1234"));
-            User mehmet = userRepository.save(new User("mehmet", "1234"));
+            User ayse = userRepository.save(new User("ayse", passwordEncoder.encode("1234")));
+            User mehmet = userRepository.save(new User("mehmet", passwordEncoder.encode("1234")));
+
+           
 
             Entry e1 = new Entry("Kod yazmaya başladım",
                     "Bugün ilk web sayfamı gördüm, çok heyecanlıydım.", true);
