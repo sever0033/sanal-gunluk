@@ -17,7 +17,13 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(istek -> istek.anyRequest().permitAll());
+        http
+            .authorizeHttpRequests(istek -> istek.anyRequest().permitAll())
+            .formLogin(form -> form
+                .loginPage("/giris")
+                .defaultSuccessUrl("/", true)
+                .permitAll())
+            .logout(cikis -> cikis.logoutSuccessUrl("/"));
         return http.build();
     }
 }

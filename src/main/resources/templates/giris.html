@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giriş Yap</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/duzen :: menu}"></div>
+
+    <main>
+        <h1>Giriş yap</h1>
+
+        <p class="hata" th:if="${param.error}">Kullanıcı adı veya şifre hatalı.</p>
+
+        <form class="form" method="post" th:action="@{/giris}">
+            <label for="username">Kullanıcı adı</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Şifre</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Giriş yap</button>
+        </form>
+    </main>
+
+    <div th:replace="~{fragments/duzen :: alt}"></div>
+</body>
+</html>
